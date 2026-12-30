@@ -351,7 +351,9 @@ Supabase provides built-in authentication. The project uses email-based authenti
 
 ## Required Secrets
 
-The project requires the following environment variables. **Do NOT expose server-only secrets in the client app**.
+The project requires the following environment variables. **Do NOT expose server-only secrets in the client app.**
+
+> **Security note:** `SUPABASE_SERVICE_ROLE_KEY` has full admin privileges and bypasses all Row-Level Security (RLS) policies. Never include it in the Flutter app's `.env` file, client-side code, or committed files. Set it only for Edge Functions via `supabase secrets set`.
 
 ### Client-safe secrets (can be used in Flutter/mobile `.env`):
 
